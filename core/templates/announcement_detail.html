@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ announcement.title }}{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-sm p-4">
+    <h1 class="mb-3">{{ announcement.title }}</h1>
+
+    <!-- Content with Read More / Show Less -->
+    <div id="announcementContent" style="white-space: pre-wrap; overflow: hidden; max-height: 250px;">
+      {{ announcement.content }}
+    </div>
+
+    <button id="toggleBtn" class="btn btn-link p-0 mt-2">Read more</button>
+
+    <small class="text-muted d-block mt-3">
+      Posted on {{ announcement.created|date:"F j, Y, g:i a" }}
+    </small>
+
+    <hr>
+    <a href="{% url 'announcements_list' %}" class="btn btn-outline-secondary mt-2">
+      ← Back to all announcements
+    </a>
+  </div>
+</div>
+
+<!-- Simple JavaScript for toggle -->
+<script>
+  const content = document.getElementById("announcementContent");
+  const toggleBtn = document.getElementById("toggleBtn");
+  let expanded = false;
+
+  toggleBtn.addEventListener("click", () => {
+    expanded = !expanded;
+    if (expanded) {
+      content.style.maxHeight = "none";
+      toggleBtn.textContent = "Show less";
+    } else {
+      content.style.maxHeight = "250px";
+      toggleBtn.textContent = "Read more";
+      content.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+</script>
+{% endblock %}
